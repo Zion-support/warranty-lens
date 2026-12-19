@@ -1,25 +1,7 @@
 # Warranty Lens — Zion Tech Group
 
-AI warranty claim analyzer — part of the **Zion App Network**.
+A read-only checklist for gathering hardware warranty evidence before a return. The fictional case separates **unverified coverage** from a supplier’s written return authorization. This guide does not check warranty coverage, import files, open claims, or send data.
 
-- 🌐 Live app: https://ziontechgroup.com/warranty-lens/
-- 💼 Plans & pricing: https://ziontechgroup.com/en/plans/
-- 📞 Discovery call: https://ziontechgroup.com/discovery/
-- 🧰 All tools: https://ziontechgroup.com/tools/
+The original English entry point is https://ziontechgroup.com/warranty-lens/. The language switcher includes English, Brazilian Portuguese, Spanish, French, and German. Each edition links to the corresponding fictional RMA example and app directory. Links to the existing English plans and free online Discovery pages are labeled in each translated edition.
 
-## Zion App Network (related apps)
-
-- [zion-ai-spare-parts-matcher](https://github.com/Zion-support/zion-ai-spare-parts-matcher) — https://ziontechgroup.com/zion-ai-spare-parts-matcher/
-- [zion-ai-field-dispatch-optimizer](https://github.com/Zion-support/zion-ai-field-dispatch-optimizer) — https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/
-- [zion-ai-ticket-triage](https://github.com/Zion-support/zion-ai-ticket-triage) — https://ziontechgroup.com/zion-ai-ticket-triage/
-- [zion-ai-rma-tracker](https://github.com/Zion-support/zion-ai-rma-tracker) — https://ziontechgroup.com/zion-ai-rma-tracker/
-- [agent-sla-monitor](https://github.com/Zion-support/agent-sla-monitor) — https://ziontechgroup.com/agent-sla-monitor/
-- [accessibility-checker](https://github.com/Zion-support/accessibility-checker) — https://ziontechgroup.com/accessibility-checker/
-- [site-survey-planner](https://github.com/Zion-support/site-survey-planner) — https://ziontechgroup.com/site-survey-planner/
-- [depot-stock-balancer](https://github.com/Zion-support/depot-stock-balancer) — https://ziontechgroup.com/depot-stock-balancer/
-- [licitacao-radar](https://github.com/Zion-support/licitacao-radar) — https://ziontechgroup.com/licitacao-radar/
-- [ops-runbook-ai](https://github.com/Zion-support/ops-runbook-ai) — https://ziontechgroup.com/ops-runbook-ai/
-- [energy-sla-reporter](https://github.com/Zion-support/energy-sla-reporter) — https://ziontechgroup.com/energy-sla-reporter/
-
----
-© 2026 Zion Tech Group · https://ziontechgroup.com/
+`node scripts/build.mjs --check` checks the generated pages. `node tests/browser.cjs` runs the native keyboard and language checks after installing Playwright Chromium. The CI browser tests use local response fixtures without external requests.
