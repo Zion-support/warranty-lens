@@ -1,0 +1,167 @@
+{
+  "locales": {
+    "en": [
+      "English",
+      "en",
+      "Warranty evidence checklist",
+      "Review the evidence before treating a hardware return as covered. This is a read-only guide; it does not check coverage, read files, open a claim or send data.",
+      "What to verify",
+      "Match the asset serial number to the purchase or support record.",
+      "Confirm the coverage dates and the reported failure against the applicable terms.",
+      "Record the supplier’s written decision and return authorization before shipping.",
+      "Fictional example: evidence incomplete",
+      "A failed power supply is listed on a work order, but the supplied invoice does not identify the asset serial number. Mark coverage as unverified. Obtain a matching record, confirm terms with the supplier and wait for written return authorization before shipping.",
+      "Read this guide in another language",
+      "See the fictional RMA return example",
+      "Back to the app directory",
+      "Free online Discovery",
+      "Plans and pricing"
+    ],
+    "pt-BR": [
+      "Português (Brasil)",
+      "pt",
+      "Checklist de evidências de garantia",
+      "Revise as evidências antes de tratar uma devolução de hardware como coberta. Este guia é apenas para leitura: não verifica cobertura, não lê arquivos, não abre solicitações de garantia e não envia dados.",
+      "O que verificar",
+      "Cruze o número de série do equipamento com o registro de compra ou de suporte.",
+      "Confirme as datas de cobertura e compare a falha relatada com os termos aplicáveis.",
+      "Registre a decisão por escrito do fornecedor e a autorização de devolução antes do envio.",
+      "Exemplo fictício: evidências incompletas",
+      "Uma ordem de serviço registra uma fonte de alimentação com defeito, mas a nota fiscal não identifica o número de série do equipamento. Marque a cobertura como não verificada. Obtenha um registro correspondente, confirme os termos com o fornecedor e aguarde a autorização de devolução por escrito antes do envio.",
+      "Leia este guia em outro idioma",
+      "Veja o exemplo fictício de devolução (RMA)",
+      "Voltar ao diretório de apps",
+      "Discovery gratuito on-line (em inglês)",
+      "Planos e preços (em inglês)"
+    ],
+    "es": [
+      "Español",
+      "es",
+      "Lista de evidencias de garantía",
+      "Revise las evidencias antes de dar por cubierta una devolución de hardware. Esta guía es de solo lectura: no comprueba coberturas, no lee archivos, no abre reclamaciones ni envía datos.",
+      "Qué verificar",
+      "Coteje el número de serie del equipo con el registro de compra o de soporte.",
+      "Confirme las fechas de cobertura y contraste el fallo descrito con las condiciones aplicables.",
+      "Registre la decisión por escrito del proveedor y la autorización de devolución antes de enviar el equipo.",
+      "Ejemplo ficticio: evidencias incompletas",
+      "Una orden de trabajo indica que ha fallado una fuente de alimentación, pero la factura no identifica el número de serie del equipo. Marque la cobertura como no verificada. Obtenga un registro que coincida, confirme las condiciones con el proveedor y espere la autorización de devolución por escrito antes del envío.",
+      "Lea esta guía en otro idioma",
+      "Vea el ejemplo ficticio de devolución (RMA)",
+      "Volver al directorio de aplicaciones",
+      "Discovery gratuito en línea (en inglés)",
+      "Planes y precios (en inglés)"
+    ],
+    "fr": [
+      "Français",
+      "fr",
+      "Liste de vérification des justificatifs de garantie",
+      "Vérifiez les justificatifs avant de considérer qu’un retour de matériel est couvert. Ce guide est en lecture seule : il ne vérifie aucune couverture, ne lit aucun fichier, n’ouvre aucune demande et n’envoie aucune donnée.",
+      "Points à vérifier",
+      "Rapprochez le numéro de série du matériel du justificatif d’achat ou du dossier d’assistance.",
+      "Vérifiez les dates de couverture et comparez la panne signalée aux conditions applicables.",
+      "Consignez la décision écrite du fournisseur et son autorisation de retour avant l’expédition.",
+      "Exemple fictif : justificatifs incomplets",
+      "Un ordre d’intervention signale la défaillance d’un bloc d’alimentation, mais la facture ne mentionne pas le numéro de série du matériel. Marquez la couverture comme non vérifiée. Obtenez un justificatif correspondant, confirmez les conditions auprès du fournisseur et attendez son autorisation de retour écrite avant l’expédition.",
+      "Lire ce guide dans une autre langue",
+      "Voir l’exemple fictif de retour (RMA)",
+      "Retour à l’annuaire des applications",
+      "Discovery gratuit en ligne (en anglais)",
+      "Offres et tarifs (en anglais)"
+    ],
+    "de": [
+      "Deutsch",
+      "de",
+      "Checkliste für Garantienachweise",
+      "Prüfen Sie die Nachweise, bevor Sie eine Hardwarerücksendung als von der Garantie gedeckt behandeln. Diese Seite ist nur zum Lesen da: Sie prüft keine Deckung, liest keine Dateien, eröffnet keinen Garantieantrag und sendet keine Daten.",
+      "Was zu prüfen ist",
+      "Gleichen Sie die Seriennummer des Geräts mit dem Kauf- oder Supportbeleg ab.",
+      "Prüfen Sie den Deckungszeitraum und vergleichen Sie den gemeldeten Defekt mit den geltenden Bedingungen.",
+      "Halten Sie die schriftliche Entscheidung des Lieferanten und seine Rücksendefreigabe vor dem Versand fest.",
+      "Fiktives Beispiel: unvollständige Nachweise",
+      "Ein Serviceauftrag nennt ein defektes Netzteil, doch auf der Rechnung fehlt die Seriennummer des Geräts. Markieren Sie die Deckung als nicht bestätigt. Beschaffen Sie einen passenden Nachweis, klären Sie die Bedingungen mit dem Lieferanten und warten Sie vor dem Versand auf die schriftliche Rücksendefreigabe.",
+      "Diesen Leitfaden in einer anderen Sprache lesen",
+      "Fiktives Rücksendebeispiel ansehen (RMA)",
+      "Zurück zum App-Verzeichnis",
+      "Kostenloses Online-Discovery (auf Englisch)",
+      "Tarife und Preise (auf Englisch)"
+    ]
+  },
+  "legacy": [
+    [
+      "https://ziontechgroup.com/",
+      "ziontechgroup.com"
+    ],
+    [
+      "https://ziontechgroup.com/en/plans/",
+      "Plans & Pricing"
+    ],
+    [
+      "https://ziontechgroup.com/en/discovery/#dq",
+      "Start free online Discovery"
+    ],
+    [
+      "https://ziontechgroup.com/tools/",
+      "All AI Tools"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-spare-parts-matcher/",
+      "Zion AI Spare Parts Matcher"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-field-dispatch-optimizer/",
+      "Zion AI Field Dispatch Optimizer"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-ticket-triage/",
+      "Zion AI Ticket Triage"
+    ],
+    [
+      "https://ziontechgroup.com/zion-ai-rma-tracker/",
+      "Zion AI RMA Tracker"
+    ],
+    [
+      "https://ziontechgroup.com/agent-sla-monitor/",
+      "Agent SLA Monitor"
+    ],
+    [
+      "https://ziontechgroup.com/accessibility-checker/",
+      "Accessibility Checker"
+    ],
+    [
+      "https://ziontechgroup.com/site-survey-planner/",
+      "Site Survey Planner"
+    ],
+    [
+      "https://ziontechgroup.com/depot-stock-balancer/",
+      "Depot Stock Balancer"
+    ],
+    [
+      "https://ziontechgroup.com/licitacao-radar/",
+      "Licitacao Radar"
+    ],
+    [
+      "https://ziontechgroup.com/ops-runbook-ai/",
+      "Ops Runbook AI"
+    ],
+    [
+      "https://ziontechgroup.com/energy-sla-reporter/",
+      "Energy SLA Reporter"
+    ],
+    [
+      "https://ziontechgroup.com/zion-apps-hub/",
+      "Zion Apps Hub"
+    ],
+    [
+      "https://ziontechgroup.com/ai-contract-clause-screener/",
+      "AI Contract Clause Screener"
+    ],
+    [
+      "https://ziontechgroup.com/field-tech-scheduler/",
+      "Field Tech Scheduler"
+    ],
+    [
+      "https://ziontechgroup.com/cloud-migration-planner/",
+      "Cloud Migration Planner"
+    ]
+  ]
+}

@@ -1,0 +1,53 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const origin = 'https://ziontechgroup.com';
+const entries = [['en','','en'],['pt-BR','index-pt-br.html','pt'],['es','index-es.html','es'],['fr','index-fr.html','fr'],['de','index-de.html','de']];
+const prefix = '/warranty-lens/';
+async function main(){
+  const browser = await chromium.launch();
+  try{
+    for(const width of [390,1366]) for(const [language,route,dir] of entries){
+      const page = await browser.newPage({viewport:{width,height:768}});
+      const source=origin+prefix+route;
+      const target=origin+'/zion-ai-rma-tracker/'+route+'#rma-example';
+      await page.route('**/*',r=>{
+        const req = r.request();
+        const url = new URL(req.url());
+        if(req.method()!=='GET'||url.origin!==origin||url.search) return r.abort();
+        if(url.href===target.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><h2 id="rma-example" tabindex="-1">Destination fixture</h2></main></html>'});
+        const entry = entries.find(([,name])=>url.pathname===prefix+name);
+        if(!entry) return r.abort();
+        return r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(path.join(__dirname,'..',entry[1]||'index.html'))});
+      });
+      await page.goto(source+'#warranty-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),language);
+      assert.equal(await page.locator('nav [aria-current="page"]').getAttribute('hreflang'),language);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),source);
+      assert.equal(await page.locator('form,input,script,iframe,textarea').count(),0);
+      assert.equal(await page.locator('main ol li').count(),3);
+      assert.equal(await page.locator('#legacy-discovery').getAttribute('href'),origin+'/en/discovery/#dq');
+      assert.equal(await page.locator('#legacy-plans').getAttribute('href'),origin+'/en/plans/');
+      assert.equal(await page.locator('#legacy-discovery').getAttribute('hreflang'),'en');
+      assert.equal(await page.locator('#legacy-plans').getAttribute('hreflang'),'en');
+      assert.equal(await page.locator('#directory-return').getAttribute('href'),origin+'/zion-app-network/directory-'+dir+'.html');
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
+      await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'rma-example-link');
+      assert.equal(await page.locator(':focus').getAttribute('hreflang'),language);
+      await Promise.all([page.waitForURL(target),page.keyboard.press('Enter')]);
+      await page.waitForFunction(()=>document.activeElement?.id==='rma-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),language);
+      await page.goBack();
+      const next=entries[(entries.findIndex(([l])=>l===language)+1)%entries.length];
+      await page.locator('nav [data-locale="'+next[0]+'"]').press('Enter');
+      await page.waitForURL(origin+prefix+next[1]);
+      assert.equal(await page.locator('html').getAttribute('lang'),next[0]);
+      await page.close();
+      console.log(language+' '+width+'px: keyboard, locale and fixed evidence checks passed');
+    }
+  }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});
