@@ -15,7 +15,9 @@
       "See the fictional RMA return example",
       "Back to the app directory",
       "Free online Discovery",
-      "Plans and pricing"
+      "Plans and pricing",
+      "See the repair-cost example after coverage is confirmed",
+      "Do not assume part coverage also pays for collection, shipping or reinstallation."
     ],
     "pt-BR": [
       "Português (Brasil)",
@@ -32,7 +34,9 @@
       "Veja o exemplo fictício de devolução (RMA)",
       "Voltar ao diretório de apps",
       "Discovery gratuito on-line",
-      "Planos e preços (em inglês)"
+      "Planos e preços (em inglês)",
+      "Veja o exemplo de custo do reparo após confirmar a cobertura",
+      "Não presuma que a garantia da peça também cobre a retirada, o frete ou a reinstalação."
     ],
     "es": [
       "Español",
@@ -49,7 +53,9 @@
       "Vea el ejemplo ficticio de devolución (RMA)",
       "Volver al directorio de aplicaciones",
       "Discovery gratuito en línea",
-      "Planes y precios (en inglés)"
+      "Planes y precios (en inglés)",
+      "Consulta el ejemplo de costes de reparación tras confirmar la cobertura",
+      "No supongas que la garantía de la pieza también cubre la recogida, el transporte o la reinstalación."
     ],
     "fr": [
       "Français",
@@ -66,7 +72,9 @@
       "Voir l’exemple fictif de retour (RMA)",
       "Retour à l’annuaire des applications",
       "Discovery gratuit en ligne",
-      "Offres et tarifs (en anglais)"
+      "Offres et tarifs (en anglais)",
+      "Voir l’exemple de coût de réparation après confirmation de la couverture",
+      "Ne supposez pas que la garantie de la pièce couvre aussi l’enlèvement, le transport ou la réinstallation."
     ],
     "de": [
       "Deutsch",
@@ -83,7 +91,9 @@
       "Fiktives Rücksendebeispiel ansehen (RMA)",
       "Zurück zum App-Verzeichnis",
       "Kostenloses Online-Discovery",
-      "Tarife und Preise (auf Englisch)"
+      "Tarife und Preise (auf Englisch)",
+      "Beispiel zu Reparaturkosten nach bestätigter Garantiedeckung ansehen",
+      "Gehen Sie nicht davon aus, dass die Garantie für das Ersatzteil auch Abholung, Versand oder Wiedereinbau abdeckt."
     ]
   },
   "legacy": [

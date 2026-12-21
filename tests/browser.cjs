@@ -19,12 +19,14 @@ async function main(){
       const page = await browser.newPage({viewport:{width,height:768}});
       const source=origin+prefix+route;
       const target=origin+'/zion-ai-rma-tracker/'+route+'#rma-example';
+      const repair=origin+'/zion-app-network/equipment-lifecycle-decision-guide-2026'+(language==='en'?'':'-'+language.toLowerCase())+'.html#warranty-repair-cost-example';
       const discovery=origin+discoveryPaths[language]+'#dq';
       await page.route('**/*',r=>{
         const req = r.request();
         const url = new URL(req.url());
         if(req.method()!=='GET'||url.origin!==origin||url.search) return r.abort();
         if(url.href===target.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><h2 id="rma-example" tabindex="-1">Destination fixture</h2></main></html>'});
+        if(url.href===repair.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><section id="warranty-repair-cost-example" tabindex="-1"><h2>Repair cost example fixture</h2></section></main></html>'});
         if(url.href===discovery.split('#')[0]) return r.fulfill({
           contentType:'text/html; charset=utf-8',
           body:'<html lang="'+language+'"><main><h1>Discovery fixture</h1><section id="dq">Destination fixture</section></main></html>'
@@ -59,13 +61,25 @@ async function main(){
       assert.equal(await page.locator('html').getAttribute('lang'),next[0]);
       await page.goto(source+'#warranty-example');
       await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
-      for(const id of ['rma-example-link','directory-return','legacy-plans','legacy-discovery']){
+      for(const id of ['rma-example-link','warranty-repair-link','directory-return','legacy-plans','legacy-discovery']){
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').getAttribute('id'),id);
       }
       await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),language);
       assert.equal(await page.locator('#dq').count(),1);
+      await page.goto(source+'#warranty-example');
+      await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
+      await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'rma-example-link');
+      await page.keyboard.press('Tab');
+      const repairLink=page.locator('#warranty-repair-link:focus');
+      assert.equal(await repairLink.getAttribute('href'),repair);
+      assert.equal(await repairLink.getAttribute('hreflang'),language);
+      await Promise.all([page.waitForURL(repair),page.keyboard.press('Enter')]);
+      await page.waitForFunction(()=>document.activeElement?.id==='warranty-repair-cost-example');
+      assert.equal(await page.locator('html').getAttribute('lang'),language);
+      console.log(language+' '+width+'px: same-language repair cost and native section focus passed');
       await page.close();
       console.log(language+' '+width+'px: keyboard, native Discovery destination and fixed evidence checks passed');
     }
