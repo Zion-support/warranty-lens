@@ -5,6 +5,13 @@ const { chromium } = require('playwright');
 const origin = 'https://ziontechgroup.com';
 const entries = [['en','','en'],['pt-BR','index-pt-br.html','pt'],['es','index-es.html','es'],['fr','index-fr.html','fr'],['de','index-de.html','de']];
 const prefix = '/warranty-lens/';
+const discoveryPaths = {
+  en:'/en/discovery/',
+  'pt-BR':'/discovery/',
+  es:'/es/discovery/',
+  fr:'/fr/discovery/',
+  de:'/de/discovery/'
+};
 async function main(){
   const browser = await chromium.launch();
   try{
@@ -12,11 +19,16 @@ async function main(){
       const page = await browser.newPage({viewport:{width,height:768}});
       const source=origin+prefix+route;
       const target=origin+'/zion-ai-rma-tracker/'+route+'#rma-example';
+      const discovery=origin+discoveryPaths[language]+'#dq';
       await page.route('**/*',r=>{
         const req = r.request();
         const url = new URL(req.url());
         if(req.method()!=='GET'||url.origin!==origin||url.search) return r.abort();
         if(url.href===target.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><h2 id="rma-example" tabindex="-1">Destination fixture</h2></main></html>'});
+        if(url.href===discovery.split('#')[0]) return r.fulfill({
+          contentType:'text/html; charset=utf-8',
+          body:'<html lang="'+language+'"><main><h1>Discovery fixture</h1><section id="dq">Destination fixture</section></main></html>'
+        });
         const entry = entries.find(([,name])=>url.pathname===prefix+name);
         if(!entry) return r.abort();
         return r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(path.join(__dirname,'..',entry[1]||'index.html'))});
@@ -27,9 +39,9 @@ async function main(){
       assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),source);
       assert.equal(await page.locator('form,input,script,iframe,textarea').count(),0);
       assert.equal(await page.locator('main ol li').count(),3);
-      assert.equal(await page.locator('#legacy-discovery').getAttribute('href'),origin+'/en/discovery/#dq');
+      assert.equal(await page.locator('#legacy-discovery').getAttribute('href'),discovery);
       assert.equal(await page.locator('#legacy-plans').getAttribute('href'),origin+'/en/plans/');
-      assert.equal(await page.locator('#legacy-discovery').getAttribute('hreflang'),'en');
+      assert.equal(await page.locator('#legacy-discovery').getAttribute('hreflang'),language);
       assert.equal(await page.locator('#legacy-plans').getAttribute('hreflang'),'en');
       assert.equal(await page.locator('#directory-return').getAttribute('href'),origin+'/zion-app-network/directory-'+dir+'.html');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
@@ -45,8 +57,17 @@ async function main(){
       await page.locator('nav [data-locale="'+next[0]+'"]').press('Enter');
       await page.waitForURL(origin+prefix+next[1]);
       assert.equal(await page.locator('html').getAttribute('lang'),next[0]);
+      await page.goto(source+'#warranty-example');
+      await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
+      for(const id of ['rma-example-link','directory-return','legacy-plans','legacy-discovery']){
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),language);
+      assert.equal(await page.locator('#dq').count(),1);
       await page.close();
-      console.log(language+' '+width+'px: keyboard, locale and fixed evidence checks passed');
+      console.log(language+' '+width+'px: keyboard, native Discovery destination and fixed evidence checks passed');
     }
   }finally{await browser.close();}
 }

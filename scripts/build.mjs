@@ -8,6 +8,7 @@ const file = lang => lang === 'en' ? '' : 'index-' + lang.toLowerCase() + '.html
 const link = (id, url, lang, label) => '<a id="'+id+'" href="'+url+'" hreflang="'+lang+'">'+label+'</a>';
 function render(lang, strings){
   const [name,dir,title,intro,checks,serial,terms,approval,example,scenario,switching,rma,directory,discovery,plans] = strings.map(esc);
+  const discoveryPath = lang === 'pt-BR' ? '/discovery/#dq' : '/'+dir+'/discovery/#dq';
   const alternatives = Object.keys(data.locales).map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+root+file(l)+'">');
   const nav = Object.entries(data.locales).map(([l,row])=>'<li><a data-locale="'+l+'" lang="'+l+'" hreflang="'+l+'" href="./'+file(l)+'"'+(l===lang?' aria-current="page"':'')+'>'+esc(row[0])+'</a></li>');
   return [
@@ -19,7 +20,7 @@ function render(lang, strings){
     '<section aria-labelledby="checks"><h2 id="checks">'+checks+'</h2><ol><li>'+serial+'</li><li>'+terms+'</li><li>'+approval+'</li></ol></section>',
     '<section aria-labelledby="warranty-example"><h2 id="warranty-example" tabindex="-1">'+example+'</h2><p>'+scenario+'</p><p>'+link('rma-example-link',host+'/zion-ai-rma-tracker/'+file(lang)+'#rma-example',lang,rma)+'</p></section>',
     '<p>'+link('directory-return',host+'/zion-app-network/directory-'+dir+'.html',lang,directory)+'</p>',
-    '<p>'+link('legacy-plans',host+'/en/plans/','en',plans)+' · '+link('legacy-discovery',host+'/en/discovery/#dq','en',discovery)+'</p>',
+    '<p>'+link('legacy-plans',host+'/en/plans/','en',plans)+' · '+link('legacy-discovery',host+discoveryPath,lang,discovery)+'</p>',
     ...(lang==='en' ? ['<details><summary>Original related links (destination languages may vary)</summary><ul>',...data.legacy.map(([u,label])=>'<li><a href="'+esc(u)+'">'+esc(label)+'</a></li>'),'</ul></details>'] : []),
     '</main><footer>© 2026 Zion Tech Group · <a href="https://github.com/Zion-support/warranty-lens" lang="en">Warranty Lens (GitHub)</a></footer>',
     '</body></html>','',
