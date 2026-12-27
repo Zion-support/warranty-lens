@@ -21,12 +21,16 @@ async function main(){
       const target=origin+'/zion-ai-rma-tracker/'+route+'#rma-example';
       const repair=origin+'/zion-app-network/equipment-lifecycle-decision-guide-2026'+(language==='en'?'':'-'+language.toLowerCase())+'.html#warranty-repair-cost-example';
       const discovery=origin+discoveryPaths[language]+'#dq';
+      const plansLang = language === 'pt-BR' ? 'pt-BR' : 'en';
+      const plans = origin+(language === 'pt-BR' ? '/plans/' : '/en/plans/');
+      const plansLabel = {'en':'Plans and pricing','pt-BR':'Planos e preços','es':'Planes y precios (en inglés)','fr':'Offres et tarifs (en anglais)','de':'Tarife und Preise (auf Englisch)'}[language];
       await page.route('**/*',r=>{
         const req = r.request();
         const url = new URL(req.url());
         if(req.method()!=='GET'||url.origin!==origin||url.search) return r.abort();
         if(url.href===target.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><h2 id="rma-example" tabindex="-1">Destination fixture</h2></main></html>'});
         if(url.href===repair.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><section id="warranty-repair-cost-example" tabindex="-1"><h2>Repair cost example fixture</h2></section></main></html>'});
+        if(url.href===plans) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+plansLang+'"><main><h1>Plans fixture</h1></main></html>'});
         if(url.href===discovery.split('#')[0]) return r.fulfill({
           contentType:'text/html; charset=utf-8',
           body:'<html lang="'+language+'"><main><h1>Discovery fixture</h1><section id="dq">Destination fixture</section></main></html>'
@@ -42,9 +46,10 @@ async function main(){
       assert.equal(await page.locator('form,input,script,iframe,textarea').count(),0);
       assert.equal(await page.locator('main ol li').count(),3);
       assert.equal(await page.locator('#legacy-discovery').getAttribute('href'),discovery);
-      assert.equal(await page.locator('#legacy-plans').getAttribute('href'),origin+'/en/plans/');
+      assert.equal(await page.locator('#legacy-plans').getAttribute('href'),plans);
+      assert.equal(await page.locator('#legacy-plans').textContent(),plansLabel);
       assert.equal(await page.locator('#legacy-discovery').getAttribute('hreflang'),language);
-      assert.equal(await page.locator('#legacy-plans').getAttribute('hreflang'),'en');
+      assert.equal(await page.locator('#legacy-plans').getAttribute('hreflang'),plansLang);
       assert.equal(await page.locator('#directory-return').getAttribute('href'),origin+'/zion-app-network/directory-'+dir+'.html');
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),true);
       await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
@@ -68,6 +73,14 @@ async function main(){
       await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),language);
       assert.equal(await page.locator('#dq').count(),1);
+      await page.goto(source+'#warranty-example');
+      await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
+      for(const id of ['rma-example-link','warranty-repair-link','directory-return','legacy-plans']){
+        await page.keyboard.press('Tab');
+        assert.equal(await page.locator(':focus').getAttribute('id'),id);
+      }
+      await Promise.all([page.waitForURL(plans),page.keyboard.press('Enter')]);
+      assert.equal(await page.locator('html').getAttribute('lang'),plansLang);
       await page.goto(source+'#warranty-example');
       await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
       await page.keyboard.press('Tab');
