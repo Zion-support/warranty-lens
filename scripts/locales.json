@@ -18,7 +18,9 @@
       "Plans and pricing",
       "See the repair-cost example after coverage is confirmed",
       "Do not assume part coverage also pays for collection, shipping or reinstallation.",
-      "Review what to verify before buying a spare"
+      "Review what to verify before buying a spare",
+      "Review the fictional returned-device identity mismatch",
+      "Receipt or a matching model does not establish device identity, warranty coverage or stock release. When the serial is missing or different, keep the returned device on hold until the authorized reviewer records the decision. This link transfers no data."
     ],
     "pt-BR": [
       "Português (Brasil)",
@@ -38,7 +40,9 @@
       "Planos e preços",
       "Veja o exemplo de custo do reparo após confirmar a cobertura",
       "Não presuma que a garantia da peça também cobre a retirada, o frete ou a reinstalação.",
-      "Veja o que verificar antes de comprar uma peça de reposição"
+      "Veja o que verificar antes de comprar uma peça de reposição",
+      "Confira o exemplo fictício de divergência na identidade do equipamento devolvido",
+      "Receber o equipamento ou identificar um modelo correspondente não comprova a identidade, a cobertura da garantia nem a liberação para o estoque. Se a série estiver ausente ou divergente, mantenha o equipamento devolvido bloqueado até o responsável autorizado registrar a decisão. Este link não transfere dados."
     ],
     "es": [
       "Español",
@@ -58,7 +62,9 @@
       "Planes y precios (en inglés)",
       "Consulta el ejemplo de costes de reparación tras confirmar la cobertura",
       "No supongas que la garantía de la pieza también cubre la recogida, el transporte o la reinstalación.",
-      "Revise qué verificar antes de comprar un repuesto"
+      "Revise qué verificar antes de comprar un repuesto",
+      "Revise el ejemplo ficticio de discrepancia en la identidad del equipo devuelto",
+      "Recibir el equipo o encontrar un modelo coincidente no demuestra su identidad, la cobertura de garantía ni la liberación para el inventario. Si falta el número de serie o es distinto, mantenga el equipo devuelto bloqueado hasta que la persona autorizada registre su decisión. Este enlace no transfiere datos."
     ],
     "fr": [
       "Français",
@@ -78,7 +84,9 @@
       "Offres et tarifs (en anglais)",
       "Voir l’exemple de coût de réparation après confirmation de la couverture",
       "Ne supposez pas que la garantie de la pièce couvre aussi l’enlèvement, le transport ou la réinstallation.",
-      "Vérifiez les points à contrôler avant d’acheter une pièce de rechange"
+      "Vérifiez les points à contrôler avant d’acheter une pièce de rechange",
+      "Voir l’exemple fictif de divergence d’identité du matériel retourné",
+      "La réception ou un modèle identique ne prouve ni l’identité du matériel, ni sa couverture par la garantie, ni sa remise en stock. Si le numéro de série est absent ou différent, maintenez le matériel retourné bloqué jusqu’à ce que la personne habilitée consigne sa décision. Ce lien ne transfère aucune donnée."
     ],
     "de": [
       "Deutsch",
@@ -98,7 +106,9 @@
       "Tarife und Preise (auf Englisch)",
       "Beispiel zu Reparaturkosten nach bestätigter Garantiedeckung ansehen",
       "Gehen Sie nicht davon aus, dass die Garantie für das Ersatzteil auch Abholung, Versand oder Wiedereinbau abdeckt.",
-      "Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist"
+      "Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist",
+      "Fiktives Beispiel einer abweichenden Identität des zurückgegebenen Geräts ansehen",
+      "Ein Empfang oder ein übereinstimmendes Modell belegt weder die Geräteidentität noch die Garantiedeckung oder die Bestandsfreigabe. Fehlt die Seriennummer oder weicht sie ab, halten Sie das zurückgegebene Gerät gesperrt, bis die befugte Person ihre Entscheidung dokumentiert hat. Dieser Link überträgt keine Daten."
     ]
   },
   "legacy": [
