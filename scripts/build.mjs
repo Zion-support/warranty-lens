@@ -8,7 +8,7 @@ const file = lang => lang === 'en' ? '' : 'index-' + lang.toLowerCase() + '.html
 const link = (id, url, lang, label) => '<a id="'+id+'" href="'+url+'" hreflang="'+lang+'">'+label+'</a>';
 function render(lang, strings){
   const [name,dir,title,intro,checks,serial,terms,approval,example,scenario,switching,rma,directory,discovery,plans,repairCost,repairNote,spareGuide,returnGuide,returnNote] = strings.map(esc);
-  const discoveryPath = lang === 'pt-BR' ? '/discovery/#dq' : '/'+dir+'/discovery/#dq';
+  const discoveryPath = '/'+dir+'/discovery/#dq';
   const plansLang = lang === 'pt-BR' ? lang : 'en';
   const plansPath = lang === 'pt-BR' ? '/plans/' : '/en/plans/';
   const alternatives = Object.keys(data.locales).map(l=>'<link rel="alternate" hreflang="'+l+'" href="'+root+file(l)+'">');
