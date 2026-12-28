@@ -7,7 +7,7 @@ const entries = [['en','','en'],['pt-BR','index-pt-br.html','pt'],['es','index-e
 const prefix = '/warranty-lens/';
 const discoveryPaths = {
   en:'/en/discovery/',
-  'pt-BR':'/discovery/',
+  'pt-BR':'/pt/discovery/',
   es:'/es/discovery/',
   fr:'/fr/discovery/',
   de:'/de/discovery/'
@@ -33,6 +33,9 @@ function checkSpareLink(){
   console.log('Five locale spare-guide static checks passed');
 }
 async function main(){
+  const readme=fs.readFileSync(path.join(__dirname,'..','README.md'),'utf8');
+  assert.ok(readme.includes('same-language questionnaire'));
+  for(const p of Object.values(discoveryPaths))assert.ok(readme.includes(origin+p+'#dq'));
   checkSpareLink();
   if(process.argv.includes('--static-only')) return;
   const browser = await chromium.launch();
@@ -101,6 +104,7 @@ async function main(){
       await Promise.all([page.waitForURL(discovery),page.keyboard.press('Enter')]);
       assert.equal(await page.locator('html').getAttribute('lang'),language);
       assert.equal(await page.locator('#dq').count(),1);
+      assert.equal(await page.locator('#dq').isVisible(),true);
       await page.goto(source+'#warranty-example');
       await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
       for(const id of ['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link','directory-return','legacy-plans']){
