@@ -15,6 +15,33 @@ const discoveryPaths = {
 const spareLabels = {"en":"Review what to verify before buying a spare","pt-BR":"Veja o que verificar antes de comprar uma peça de reposição","es":"Revise qué verificar antes de comprar un repuesto","fr":"Vérifiez les points à contrôler avant d’acheter une pièce de rechange","de":"Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist"};
 const returnCases = {"en": ["Review the fictional returned-device identity mismatch", "Receipt or a matching model does not establish device identity, warranty coverage or stock release. When the serial is missing or different, keep the returned device on hold until the authorized reviewer records the decision. This link transfers no data.", "Hold mismatched returns for review"], "pt-BR": ["Confira o exemplo fictício de divergência na identidade do equipamento devolvido", "Receber o equipamento ou identificar um modelo correspondente não comprova a identidade, a cobertura da garantia nem a liberação para o estoque. Se a série estiver ausente ou divergente, mantenha o equipamento devolvido bloqueado até o responsável autorizado registrar a decisão. Este link não transfere dados.", "Mantenha devoluções divergentes em revisão"], "es": ["Revise el ejemplo ficticio de discrepancia en la identidad del equipo devuelto", "Recibir el equipo o encontrar un modelo coincidente no demuestra su identidad, la cobertura de garantía ni la liberación para el inventario. Si falta el número de serie o es distinto, mantenga el equipo devuelto bloqueado hasta que la persona autorizada registre su decisión. Este enlace no transfiere datos.", "Bloquea las devoluciones con discrepancias"], "fr": ["Voir l’exemple fictif de divergence d’identité du matériel retourné", "La réception ou un modèle identique ne prouve ni l’identité du matériel, ni sa couverture par la garantie, ni sa remise en stock. Si le numéro de série est absent ou différent, maintenez le matériel retourné bloqué jusqu’à ce que la personne habilitée consigne sa décision. Ce lien ne transfère aucune donnée.", "Bloquer les retours présentant un écart"], "de": ["Fiktives Beispiel einer abweichenden Identität des zurückgegebenen Geräts ansehen", "Ein Empfang oder ein übereinstimmendes Modell belegt weder die Geräteidentität noch die Garantiedeckung oder die Bestandsfreigabe. Fehlt die Seriennummer oder weicht sie ab, halten Sie das zurückgegebene Gerät gesperrt, bis die befugte Person ihre Entscheidung dokumentiert hat. Dieser Link überträgt keine Daten.", "Rückgaben bei Abweichungen sperren"]};
 const returnPath = language => origin+'/zion-app-network/asset-return-verification-guide'+(language==='en'?'':'-'+language.toLowerCase())+'.html#verify-return';
+const replacementCases={
+  "en": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026.html#replacement-serial-mismatch",
+    "note": "Separate fictional replacement case: the approved work order lists serial DEMO-041, but the replacement label reads DEMO-014. Keep the original and observed serials separately. Do not install the part or assume that the authorized return of the old asset establishes coverage for this replacement. Ask the supplier to confirm the replacement identity and applicable coverage dates and terms in writing; wait for the corrected work order and the authorized reviewer’s decision. This guide does not grant coverage or release a visit.",
+    "label": "Review the separate field-visit serial mismatch example"
+  },
+  "pt-BR": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-pt-br.html#replacement-serial-mismatch",
+    "note": "Exemplo fictício separado de substituição: a ordem de serviço aprovada indica a série DEMO-041, mas a etiqueta da peça de reposição traz DEMO-014. Registre separadamente a série original e a observada. Não instale a peça nem presuma que a devolução autorizada do ativo antigo comprova a cobertura desta reposição. Peça ao fornecedor a confirmação da identidade da peça e das datas e condições de cobertura aplicáveis por escrito; aguarde a ordem corrigida e a decisão do responsável autorizado. Este guia não concede cobertura nem libera visita.",
+    "label": "Confira o exemplo separado de divergência de série na visita"
+  },
+  "es": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-es.html#replacement-serial-mismatch",
+    "note": "Ejemplo ficticio independiente de sustitución: la orden de trabajo aprobada indica la serie DEMO-041, pero la etiqueta del repuesto muestra DEMO-014. Registre por separado el número original y el observado. No instale el repuesto ni suponga que la devolución autorizada del activo anterior acredita la cobertura de este repuesto. Pida al proveedor confirmación escrita de la identidad del repuesto y de las fechas y condiciones aplicables; espere la orden corregida y la decisión de la persona autorizada. Esta guía no concede cobertura ni autoriza visitas.",
+    "label": "Revise el ejemplo separado de discrepancia de serie en una visita"
+  },
+  "fr": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-fr.html#replacement-serial-mismatch",
+    "note": "Exemple fictif distinct de remplacement : l’ordre d’intervention approuvé indique le numéro DEMO-041, mais l’étiquette de la pièce de rechange porte DEMO-014. Consignez séparément les numéros d’origine et observé. N’installez pas la pièce et ne supposez pas que le retour autorisé de l’ancien matériel établit la couverture du remplacement. Demandez au fournisseur une confirmation écrite de l’identité de la pièce, des dates et conditions applicables ; attendez l’ordre corrigé et la décision de la personne habilitée. Ce guide n’accorde aucune couverture et n’autorise aucune intervention.",
+    "label": "Consulter l’exemple distinct de divergence de numéro de série sur site"
+  },
+  "de": {
+    "href": "https://ziontechgroup.com/zion-app-network/field-visit-handoff-2026-de.html#replacement-serial-mismatch",
+    "note": "Separater fiktiver Austauschfall: Im genehmigten Arbeitsauftrag steht die Seriennummer DEMO-041, auf dem Etikett des Ersatzteils jedoch DEMO-014. Erfassen Sie die ursprüngliche und die abgelesene Seriennummer getrennt. Bauen Sie das Teil nicht ein und gehen Sie nicht davon aus, dass die genehmigte Rückgabe des alten Geräts die Garantiedeckung des Ersatzteils belegt. Lassen Sie sich Identität, geltende Deckungszeiträume und Bedingungen schriftlich vom Lieferanten bestätigen; warten Sie auf den korrigierten Arbeitsauftrag und die Entscheidung der befugten Person. Dieser Leitfaden gewährt keine Deckung und gibt keinen Einsatz frei.",
+    "label": "Separates Beispiel zur Seriennummerabweichung beim Einsatz ansehen"
+  }
+};
 function checkSpareLink(){
   for(const [language,route] of entries){
     const html=fs.readFileSync(path.join(__dirname,'..',route||'index.html'),'utf8');
@@ -23,12 +50,17 @@ function checkSpareLink(){
     assert.equal(html.split(link).length,2,language+' exact localized spare guide');
     assert.equal(html.split('id="spare-guide-link"').length,2);
     const section=html.match(/<section aria-labelledby="warranty-example">.*?<\/section>/s)[0];
-    assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(x=>x[1]),['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link']);
+    assert.deepEqual([...section.matchAll(/<a id="([^"]+)"/g)].map(x=>x[1]),['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link','replacement-warranty-link']);
     const [label,note]=returnCases[language];
     const exact='<p><a id="return-verification-link" href="'+returnPath(language)+'" lang="'+language+'" hreflang="'+language+'" aria-describedby="return-verification-note">'+label+'</a></p><p id="return-verification-note">'+note+'</p>';
     assert.equal(section.split(exact).length,2,language+' exact return verification link and boundary');
     assert.equal(html.split('id="return-verification-link"').length,2);
     assert.equal(html.split('id="return-verification-note"').length,2);
+    const c=replacementCases[language];
+    assert.equal(section.split('<p id="replacement-warranty-note">'+c.note+'</p><p><a id="replacement-warranty-link" href="'+c.href+'" lang="'+language+'" hreflang="'+language+'" aria-describedby="replacement-warranty-note">'+c.label+'</a></p>').length,2,language);
+    assert.equal(html.split('id="replacement-warranty-note"').length,2);
+    assert.equal(html.split('id="replacement-warranty-link"').length,2);
+    assert.equal((html.match(/<a\b/g)||[]).length,language==='en'?34:15);
   }
   console.log('Five locale spare-guide static checks passed');
 }
@@ -47,6 +79,7 @@ async function main(){
       const repair=origin+'/zion-app-network/equipment-lifecycle-decision-guide-2026'+(language==='en'?'':'-'+language.toLowerCase())+'.html#warranty-repair-cost-example';
       const spare=origin+'/zion-ai-spare-parts-matcher/'+route+'#guide';
       const returned=returnPath(language);
+      const replacement=replacementCases[language];
       const [returnLabel,returnNote,returnHeading]=returnCases[language];
       const stockLink='/zion-app-network/app-network-batch99-oct08'+(language==='en'?'':'-'+dir)+'.html#stock-availability-card';
       const discovery=origin+discoveryPaths[language]+'#dq';
@@ -61,6 +94,7 @@ async function main(){
         if(url.href===repair.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main><section id="warranty-repair-cost-example" tabindex="-1"><h2>Repair cost example fixture</h2></section></main></html>'});
         if(url.href===spare.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><main id="guide" tabindex="-1"><section><h2>Spare guide fixture</h2></section></main></html>'});
         if(url.href===returned.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><head><link rel="canonical" href="'+returned.split('#')[0]+'"></head><main><section id="verify-return" tabindex="-1" aria-labelledby="verify-return-title"><h2 id="verify-return-title">'+returnHeading+'</h2><a href="'+stockLink+'" hreflang="'+language+'" data-guide-section-return>Return to stock card fixture</a></section></main></html>'});
+        if(url.href===replacement.href.split('#')[0]) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+language+'"><head><link rel="canonical" href="'+replacement.href.split('#')[0]+'"></head><main><section id="replacement-serial-mismatch" tabindex="-1"><h2>Replacement mismatch fixture</h2><p>DEMO-041 / DEMO-014</p></section>'+('<input type="checkbox">'.repeat(12))+'</main></html>'});
         if(url.href===plans) return r.fulfill({contentType:'text/html; charset=utf-8',body:'<html lang="'+plansLang+'"><main><h1>Plans fixture</h1></main></html>'});
         if(url.href===discovery.split('#')[0]) return r.fulfill({
           contentType:'text/html; charset=utf-8',
@@ -97,7 +131,7 @@ async function main(){
       assert.equal(await page.locator('html').getAttribute('lang'),next[0]);
       await page.goto(source+'#warranty-example');
       await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
-      for(const id of ['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link','directory-return','legacy-plans','legacy-discovery']){
+      for(const id of ['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link','replacement-warranty-link','directory-return','legacy-plans','legacy-discovery']){
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').getAttribute('id'),id);
       }
@@ -107,7 +141,7 @@ async function main(){
       assert.equal(await page.locator('#dq').isVisible(),true);
       await page.goto(source+'#warranty-example');
       await page.waitForFunction(()=>document.activeElement?.id==='warranty-example');
-      for(const id of ['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link','directory-return','legacy-plans']){
+      for(const id of ['rma-example-link','warranty-repair-link','spare-guide-link','return-verification-link','replacement-warranty-link','directory-return','legacy-plans']){
         await page.keyboard.press('Tab');
         assert.equal(await page.locator(':focus').getAttribute('id'),id);
       }
@@ -165,6 +199,27 @@ async function main(){
       assert.equal(await page.locator('main ol').innerText(),original);
       assert.equal(await page.locator('form,input,script,iframe,textarea').count(),0);
       console.log(language+' '+width+'px: native return verification section and next Tab passed');
+      await page.locator('#return-verification-link').press('Tab');
+      assert.equal(await page.locator('#replacement-warranty-link:focus').count(),1);
+      const repl=page.locator('#replacement-warranty-link');
+      assert.equal(await repl.getAttribute('href'),replacement.href);
+      assert.equal(await repl.getAttribute('lang'),language);
+      assert.equal(await repl.getAttribute('hreflang'),language);
+      assert.equal(await repl.getAttribute('aria-describedby'),'replacement-warranty-note');
+      assert.equal(await repl.innerText(),replacement.label);
+      assert.equal(await page.locator('#replacement-warranty-note').innerText(),replacement.note);
+      await Promise.all([page.waitForURL(replacement.href),page.keyboard.press('Enter')]);
+      await page.locator('#replacement-serial-mismatch:focus').waitFor({state:'visible'});
+      assert.equal(await page.locator('html').getAttribute('lang'),language);
+      assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),replacement.href.split('#')[0]);
+      assert.match(await page.locator('#replacement-serial-mismatch').innerText(),/DEMO-041.*DEMO-014/s);
+      assert.equal(await page.locator('#replacement-serial-mismatch input,#replacement-serial-mismatch form').count(),0);
+      assert.equal(await page.locator('input[type=checkbox]').count(),12);
+      assert.equal(await page.locator('input:checked,form').count(),0);
+      await page.goBack();await page.waitForURL(source+'#warranty-example');
+      assert.equal(await page.locator('main ol').innerText(),original);
+      assert.equal(await page.locator('form,input,script,iframe,textarea').count(),0);
+      console.log(language+' '+width+'px: replacement warranty evidence and native mismatch focus/Back passed');
       await page.close();
       console.log(language+' '+width+'px: keyboard, native Discovery destination and fixed evidence checks passed');
     }
