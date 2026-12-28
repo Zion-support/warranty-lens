@@ -20,7 +20,9 @@
       "Do not assume part coverage also pays for collection, shipping or reinstallation.",
       "Review what to verify before buying a spare",
       "Review the fictional returned-device identity mismatch",
-      "Receipt or a matching model does not establish device identity, warranty coverage or stock release. When the serial is missing or different, keep the returned device on hold until the authorized reviewer records the decision. This link transfers no data."
+      "Receipt or a matching model does not establish device identity, warranty coverage or stock release. When the serial is missing or different, keep the returned device on hold until the authorized reviewer records the decision. This link transfers no data.",
+      "Separate fictional replacement case: the approved work order lists serial DEMO-041, but the replacement label reads DEMO-014. Keep the original and observed serials separately. Do not install the part or assume that the authorized return of the old asset establishes coverage for this replacement. Ask the supplier to confirm the replacement identity and applicable coverage dates and terms in writing; wait for the corrected work order and the authorized reviewer’s decision. This guide does not grant coverage or release a visit.",
+      "Review the separate field-visit serial mismatch example"
     ],
     "pt-BR": [
       "Português (Brasil)",
@@ -42,7 +44,9 @@
       "Não presuma que a garantia da peça também cobre a retirada, o frete ou a reinstalação.",
       "Veja o que verificar antes de comprar uma peça de reposição",
       "Confira o exemplo fictício de divergência na identidade do equipamento devolvido",
-      "Receber o equipamento ou identificar um modelo correspondente não comprova a identidade, a cobertura da garantia nem a liberação para o estoque. Se a série estiver ausente ou divergente, mantenha o equipamento devolvido bloqueado até o responsável autorizado registrar a decisão. Este link não transfere dados."
+      "Receber o equipamento ou identificar um modelo correspondente não comprova a identidade, a cobertura da garantia nem a liberação para o estoque. Se a série estiver ausente ou divergente, mantenha o equipamento devolvido bloqueado até o responsável autorizado registrar a decisão. Este link não transfere dados.",
+      "Exemplo fictício separado de substituição: a ordem de serviço aprovada indica a série DEMO-041, mas a etiqueta da peça de reposição traz DEMO-014. Registre separadamente a série original e a observada. Não instale a peça nem presuma que a devolução autorizada do ativo antigo comprova a cobertura desta reposição. Peça ao fornecedor a confirmação da identidade da peça e das datas e condições de cobertura aplicáveis por escrito; aguarde a ordem corrigida e a decisão do responsável autorizado. Este guia não concede cobertura nem libera visita.",
+      "Confira o exemplo separado de divergência de série na visita"
     ],
     "es": [
       "Español",
@@ -64,7 +68,9 @@
       "No supongas que la garantía de la pieza también cubre la recogida, el transporte o la reinstalación.",
       "Revise qué verificar antes de comprar un repuesto",
       "Revise el ejemplo ficticio de discrepancia en la identidad del equipo devuelto",
-      "Recibir el equipo o encontrar un modelo coincidente no demuestra su identidad, la cobertura de garantía ni la liberación para el inventario. Si falta el número de serie o es distinto, mantenga el equipo devuelto bloqueado hasta que la persona autorizada registre su decisión. Este enlace no transfiere datos."
+      "Recibir el equipo o encontrar un modelo coincidente no demuestra su identidad, la cobertura de garantía ni la liberación para el inventario. Si falta el número de serie o es distinto, mantenga el equipo devuelto bloqueado hasta que la persona autorizada registre su decisión. Este enlace no transfiere datos.",
+      "Ejemplo ficticio independiente de sustitución: la orden de trabajo aprobada indica la serie DEMO-041, pero la etiqueta del repuesto muestra DEMO-014. Registre por separado el número original y el observado. No instale el repuesto ni suponga que la devolución autorizada del activo anterior acredita la cobertura de este repuesto. Pida al proveedor confirmación escrita de la identidad del repuesto y de las fechas y condiciones aplicables; espere la orden corregida y la decisión de la persona autorizada. Esta guía no concede cobertura ni autoriza visitas.",
+      "Revise el ejemplo separado de discrepancia de serie en una visita"
     ],
     "fr": [
       "Français",
@@ -86,7 +92,9 @@
       "Ne supposez pas que la garantie de la pièce couvre aussi l’enlèvement, le transport ou la réinstallation.",
       "Vérifiez les points à contrôler avant d’acheter une pièce de rechange",
       "Voir l’exemple fictif de divergence d’identité du matériel retourné",
-      "La réception ou un modèle identique ne prouve ni l’identité du matériel, ni sa couverture par la garantie, ni sa remise en stock. Si le numéro de série est absent ou différent, maintenez le matériel retourné bloqué jusqu’à ce que la personne habilitée consigne sa décision. Ce lien ne transfère aucune donnée."
+      "La réception ou un modèle identique ne prouve ni l’identité du matériel, ni sa couverture par la garantie, ni sa remise en stock. Si le numéro de série est absent ou différent, maintenez le matériel retourné bloqué jusqu’à ce que la personne habilitée consigne sa décision. Ce lien ne transfère aucune donnée.",
+      "Exemple fictif distinct de remplacement : l’ordre d’intervention approuvé indique le numéro DEMO-041, mais l’étiquette de la pièce de rechange porte DEMO-014. Consignez séparément les numéros d’origine et observé. N’installez pas la pièce et ne supposez pas que le retour autorisé de l’ancien matériel établit la couverture du remplacement. Demandez au fournisseur une confirmation écrite de l’identité de la pièce, des dates et conditions applicables ; attendez l’ordre corrigé et la décision de la personne habilitée. Ce guide n’accorde aucune couverture et n’autorise aucune intervention.",
+      "Consulter l’exemple distinct de divergence de numéro de série sur site"
     ],
     "de": [
       "Deutsch",
@@ -108,7 +116,9 @@
       "Gehen Sie nicht davon aus, dass die Garantie für das Ersatzteil auch Abholung, Versand oder Wiedereinbau abdeckt.",
       "Prüfen Sie, was vor dem Kauf eines Ersatzteils zu beachten ist",
       "Fiktives Beispiel einer abweichenden Identität des zurückgegebenen Geräts ansehen",
-      "Ein Empfang oder ein übereinstimmendes Modell belegt weder die Geräteidentität noch die Garantiedeckung oder die Bestandsfreigabe. Fehlt die Seriennummer oder weicht sie ab, halten Sie das zurückgegebene Gerät gesperrt, bis die befugte Person ihre Entscheidung dokumentiert hat. Dieser Link überträgt keine Daten."
+      "Ein Empfang oder ein übereinstimmendes Modell belegt weder die Geräteidentität noch die Garantiedeckung oder die Bestandsfreigabe. Fehlt die Seriennummer oder weicht sie ab, halten Sie das zurückgegebene Gerät gesperrt, bis die befugte Person ihre Entscheidung dokumentiert hat. Dieser Link überträgt keine Daten.",
+      "Separater fiktiver Austauschfall: Im genehmigten Arbeitsauftrag steht die Seriennummer DEMO-041, auf dem Etikett des Ersatzteils jedoch DEMO-014. Erfassen Sie die ursprüngliche und die abgelesene Seriennummer getrennt. Bauen Sie das Teil nicht ein und gehen Sie nicht davon aus, dass die genehmigte Rückgabe des alten Geräts die Garantiedeckung des Ersatzteils belegt. Lassen Sie sich Identität, geltende Deckungszeiträume und Bedingungen schriftlich vom Lieferanten bestätigen; warten Sie auf den korrigierten Arbeitsauftrag und die Entscheidung der befugten Person. Dieser Leitfaden gewährt keine Deckung und gibt keinen Einsatz frei.",
+      "Separates Beispiel zur Seriennummerabweichung beim Einsatz ansehen"
     ]
   },
   "legacy": [
